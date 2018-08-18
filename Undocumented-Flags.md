@@ -6,6 +6,18 @@ My starting point for the undocumented flags was Sean Riddle's excellent documen
 
 In this page I'll summarise the new information I have discovered (or possibly rediscovered)
 
+I'm using the following notation:
+```
+SF - Flag bit 7 - Sign Flag
+ZF - Flag bit 6 - Zero Flag
+YF - Flag bit 5 - Undocumented (also known as F5)
+HF - Flag bit 4 - Half Carry Flag
+XF - Flag bit 3 - Undocumented (also known as F3)
+PF - Flag bit 2 - Parity Flag (also sometimes used for Overflow)
+NF - Flag bit 1 - Negaation Flag (indicates last ALU op was a subtract or compare)
+CF - Flag bit 0 - Carry Flag
+```
+
 # Interrupted block instructions
 
 When an LDxR / CPxR / INxR / OTxR instruction completes normally, the flags are exactly as described in the reference above. However, when they are interrupted, the interrupt handler sees the flags in a different state. 
