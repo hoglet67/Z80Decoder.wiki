@@ -10,7 +10,7 @@ In this page I'll summarise the new information I have discovered (or possibly r
 
 When an LDxR / CPxR / INxR / OTxR instruction completes normally, the flags are exactly as described in the reference above.
 
-However, when they are interrupted, the interrupt handler sees the flags in a different state.
+However, when they are interrupted, the interrupt handler sees the flags in a different state. It seems the additional 5 T-states and the end of a block instruction that decrements the PC by two are also accidentally modifying certain flags. Normally this would not be visible, because when the instruction repeats these flags are updated again. But in this case of an interrupt these values do become visible.
 
 ## LDxR interrupted
 
