@@ -102,7 +102,7 @@ PF = ?
 
 # SCF/CCF
 
-In 2012 Patrik Rak [discovered](https://www.worldofspectrum.org/forums/discussion/41704/scf-ccf-flags-new-discovery) that the values of XF and YF following an SCF or a CCF depends on whether the preceding instruction modified the flags or not. Specifically:
+In 2012 Patrik Rak [discovered](https://www.worldofspectrum.org/forums/discussion/41704/scf-ccf-flags-new-discovery) that the values of XF and YF following an SCF or CCF instruction depends on whether the preceding instruction modified the flags or not. Specifically:
 ```
 if <previous instruction modified the flags> then
    YF = A.5
