@@ -6,7 +6,7 @@ My starting point for the undocumented flags was Sean Riddle's excellent documen
 
 In this page I'll summarise the new information I have discovered (or possibly rediscovered)
 
-I'm using the following notation:
+I will using the following notation for the flags:
 ```
 SF - Flag bit 7 - Sign Flag
 ZF - Flag bit 6 - Zero Flag
