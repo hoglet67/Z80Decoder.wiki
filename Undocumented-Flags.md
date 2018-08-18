@@ -12,9 +12,18 @@ When an LDxR / CPxR / INxR / OTxR completes normally, the flags are exactly as d
 
 However, when they are interrupted, the interrupt handler sees the flags in a different state.
 
-## LDxR / CPxR interrupted
+## LDxR interrupted
 
-When LDxR or CPxR is interrupted:
+When LDxR is interrupted:
+```
+YF = PC.13
+XF = PC.11
+```
+where PC is the address of the start of the instruction (i.e. the 0xED prefix)
+
+## CPxR interrupted
+
+When CPxR is interrupted:
 ```
 YF = PC.13
 XF = PC.11
@@ -28,13 +37,57 @@ When OTxR is interrupted:
 YF = PC.13
 XF = PC.11
 ```
-In addition, the P and V flags are set differently to what is described in the reference above.
+In addition, the PF and HF are set differently to what is described in the reference above.
 
 The normal behaviour is:
 ```
-tmp
+tmp = data + L
+CF = (tmp > 0xFF)
+HF = CF
+PF = Parity((tmp & 0x07) ^ B)
+```
+The interrupted behaviour is:
+```
+tmp = data + L
+CF = (tmp > 0xFF)
+if (CF == 0) then
+   HF = CF
+   PF = Parity((tmp & 0x07) ^ (B & 0xF8))
+else
+   HF = ?
+   PF = ?
+endif
+```
+In the CF == 1 case above, I still have no idea how HF and PF are set. The only pattern seems to be that HF is only ever set when bits 3..0 of B are all zero or all one, but not every time, so something else has an influence as well. Or it's not deterministic (which I should be able to test).
 
+## INxR interrupted
 
+When INxR is interrupted:
+```
+YF = PC.13
+XF = PC.11
+```
+In addition, the PF and HF are set differently to what is described in the reference above.
+
+The normal behaviour is:
+```
+if <direction is increment> then
+   tmp = data + ((C + 1) & 0xFF)
+else
+   tmp = data + ((C - 1) & 0xFF)
+endif
+CF = (tmp > 0xFF)
+HF = CF
+PF = Parity((tmp & 0x07) ^ B)
+```
+The interrupted behaviour is:
+```
+tmp = data + L
+CF = (tmp > 0xFF)
+HF = ?
+PF = ?
+endif
+```
 
 # SCF/CCF
 
