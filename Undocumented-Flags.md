@@ -8,7 +8,7 @@ In this page I'll summarise the new information I have discovered (or possibly r
 
 # Interrupted block instructions
 
-When an LDxR / CPxR / INxR / OTxR completes normally, the flags are exactly as described in the reference above.
+When an LDxR / CPxR / INxR / OTxR instruction completes normally, the flags are exactly as described in the reference above.
 
 However, when they are interrupted, the interrupt handler sees the flags in a different state.
 
