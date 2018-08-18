@@ -86,7 +86,6 @@ tmp = data + L
 CF = (tmp > 0xFF)
 HF = ?
 PF = ?
-endif
 ```
 
 # SCF/CCF
