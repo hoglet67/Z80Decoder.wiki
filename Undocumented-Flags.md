@@ -90,9 +90,7 @@ PF = ?
 
 # SCF/CCF
 
-In 2012 Patrik Rak [discovered](https://www.worldofspectrum.org/forums/discussion/41704/scf-ccf-flags-new-discovery) that the setting of the X and Y flags depends on whether the preceding instruction modified the flags or not. Specifically:
-
-If the previous instruction modified the flags, then:
+In 2012 Patrik Rak [discovered](https://www.worldofspectrum.org/forums/discussion/41704/scf-ccf-flags-new-discovery) that the values of XF and YF following an SCF or a CCF depends on whether the preceding instruction modified the flags or not. Specifically:
 ```
 if <previous instruction modified the flags> then
    YF = A.5
@@ -103,6 +101,8 @@ else
 endif
 ```
 I verified this to be the case with the Zilog NMOS Z80 (and second sources).
+
+As previously noted, POP AF is not treated as a flag modifying instruction.
 
 But with the NEC NMOS Z80 it is always:
 ```
@@ -119,4 +119,3 @@ else
    YF = YF | A.5
 endif
 ```
-Note: For this behaviour, POP AF is not in the class of flag modifying instructions.
