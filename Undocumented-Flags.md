@@ -63,14 +63,14 @@ The interrupted behaviour is:
 tmp = data + L
 CF = (tmp > 0xFF)
 if (CF == 0) then
-   HF = CF
+   HF = 0
    PF = Parity((tmp & 0x07) ^ (B & 0xF8))
 else
-   HF = ?
+   HF = (B & 0x0F) == ((data & 0x80) ? 0x00 : 0x0F)
    PF = ?
 endif
 ```
-In the CF == 1 case above, I still have no idea how HF and PF are set. The only pattern seems to be that HF is only ever set when bits 3..0 of B are all zero or all one, but not every time, so something else has an influence as well. Or it's not deterministic (which I should be able to test).
+In the CF == 1 case above, I still have not worked out how PF is set.
 
 ## INxR interrupted
 
@@ -94,11 +94,21 @@ PF = Parity((tmp & 0x07) ^ B)
 ```
 The interrupted behaviour is:
 ```
-tmp = data + L
+if <direction is increment> then
+   tmp = data + ((C + 1) & 0xFF)
+else
+   tmp = data + ((C - 1) & 0xFF)
+endif
 CF = (tmp > 0xFF)
-HF = ?
-PF = ?
+if (CF == 0) then
+   HF = 0
+   PF = Parity((tmp & 0x07) ^ (B & 0xF8))
+else
+   HF = (B & 0x0F) == ((data & 0x80) ? 0x00 : 0x0F)
+   PF = ?
+endif
 ```
+In the CF == 1 case above, I still have not worked out how PF is set.
 
 # SCF/CCF
 
