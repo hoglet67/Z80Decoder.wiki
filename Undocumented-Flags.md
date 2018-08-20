@@ -14,7 +14,7 @@ YF - Flag bit 5 - Undocumented (also known as F5)
 HF - Flag bit 4 - Half Carry Flag
 XF - Flag bit 3 - Undocumented (also known as F3)
 PF - Flag bit 2 - Parity Flag (also sometimes used for Overflow)
-NF - Flag bit 1 - Negaation Flag (indicates last ALU op was a subtract or compare)
+NF - Flag bit 1 - Negation Flag (indicates last ALU op was a subtract or compare)
 CF - Flag bit 0 - Carry Flag
 ```
 
