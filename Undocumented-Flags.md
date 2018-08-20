@@ -20,7 +20,7 @@ CF - Flag bit 0 - Carry Flag
 
 # Interrupted block instructions
 
-When an LDxR / CPxR / INxR / OTxR instruction completes normally, the flags are exactly as described in the reference above. However, when they are interrupted, the interrupt handler sees the flags in a different state. 
+When an LDxR / CPxR / INxR / OTxR instruction completes normally, the flags are exactly as described in the reference above. However, when they are interrupted, the interrupt handler sees some flags in a different state. 
 
 It seems the additional 5 T-states and the end of a block instruction that decrements the PC by two are also unexpectedly modifying certain flags. Normally this would not be visible, because when the instruction repeats these flags are updated again. But in this case of an interrupt these values do become visible.
 
@@ -33,6 +33,8 @@ XF = PC.11
 ```
 where PC is the address of the start of the instruction (i.e. the 0xED prefix)
 
+All other flags are as described in the reference above.
+
 ## CPxR interrupted
 
 When CPxR is interrupted:
@@ -41,6 +43,8 @@ YF = PC.13
 XF = PC.11
 ```
 where PC is the address of the start of the instruction (i.e. the 0xED prefix)
+
+All other flags are as described in the reference above.
 
 ## OTxR interrupted
 
