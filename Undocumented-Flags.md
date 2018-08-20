@@ -2,11 +2,11 @@
 
 In developing and testing the Z80 Decoder, it's become apparent there are still a few wrinkles in the way the Z80 sets the flags (where Zilog states they are undefined).
 
-My starting point for the undocumented flags was Sean Riddle's excellent document titled: [The Undocumented Z80 Documented](http://www.z80.info/zip/z80-documented.pdf). Specifically section 4.
+My starting point for the undocumented flags was Sean Riddle's excellent document titled: [The Undocumented Z80 Documented](http://www.z80.info/zip/z80-documented.pdf), specifically section 4.
 
 In this page I'll summarise the new information I have discovered (or possibly rediscovered)
 
-I will using the following notation for the flags:
+I will use the following notation for the flags:
 ```
 SF - Flag bit 7 - Sign Flag
 ZF - Flag bit 6 - Zero Flag
