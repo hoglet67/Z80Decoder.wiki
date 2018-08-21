@@ -17,6 +17,7 @@ PF - Flag bit 2 - Parity Flag (also sometimes used for Overflow)
 NF - Flag bit 1 - Negation Flag (last ALU op was subtract or compare)
 CF - Flag bit 0 - Carry Flag
 ```
+Also the function Parity() is defined to match the Z80 parity (i.e. returns 0 for odd parity, 1 for even parity)
 
 # Interrupted block instructions
 
@@ -24,95 +25,36 @@ When an LDxR / CPxR / INxR / OTxR instruction completes normally, the flags are 
 
 It seems the additional 5 T-states and the end of a block instruction that decrements the PC by two are also unexpectedly modifying certain flags. Normally this would not be visible, because when the instruction repeats these flags are updated again. But in this case of an interrupt these values do become visible.
 
-## LDxR interrupted
+The modifications below are expressed in terms of the additional flag modifications that happen in these extra 5 T-states.
 
-When LDxR is interrupted:
+## LDxR / CPxR interrupted
+
+When LDxR / CPxR is interrupted, the following flags are modified compared to the non-interrupted LDx / CPx:
 ```
 YF = PC.13
 XF = PC.11
 ```
 where PC is the address of the start of the instruction (i.e. the 0xED prefix)
 
-All other flags are as described in the reference above.
+## INxR / OTxR interrupted
 
-## CPxR interrupted
-
-When CPxR is interrupted:
+When INxR / OTxR is interrupted, the following flags are modified compared to the non-interrupted INx / OUTx:
 ```
 YF = PC.13
 XF = PC.11
+if (CF) {
+   if (data & 0x80) {
+      PF = PF ^ Parity((B - 1) & 0x7) ^ 1;
+      HF = (B & 0x0F) == 0x00;
+   } else {
+      PF = PF ^ Parity((B + 1) & 0x7) ^ 1;
+      HF = (B & 0x0F) == 0x0F;
+   }
+} else {
+   PF = PF ^ Parity(B & 0x7) ^ 1;
+}
 ```
 where PC is the address of the start of the instruction (i.e. the 0xED prefix)
-
-All other flags are as described in the reference above.
-
-## OTxR interrupted
-
-When OTxR is interrupted:
-```
-YF = PC.13
-XF = PC.11
-```
-In addition, the PF and HF are set differently to what is described in the reference above.
-
-The normal behaviour is:
-```
-tmp = data + L
-CF = (tmp > 0xFF)
-HF = CF
-PF = Parity((tmp & 0x07) ^ B)
-```
-The interrupted behaviour is:
-```
-tmp = data + L
-CF = (tmp > 0xFF)
-if (CF == 0) then
-   HF = 0
-   PF = Parity((tmp & 0x07) ^ (B & 0xF8))
-else
-   HF = (B & 0x0F) == ((data & 0x80) ? 0x00 : 0x0F)
-   PF = ?
-endif
-```
-In the CF == 1 case above, I still have not worked out how PF is set.
-
-## INxR interrupted
-
-When INxR is interrupted:
-```
-YF = PC.13
-XF = PC.11
-```
-In addition, the PF and HF are set differently to what is described in the reference above.
-
-The normal behaviour is:
-```
-if <direction is increment> then
-   tmp = data + ((C + 1) & 0xFF)
-else
-   tmp = data + ((C - 1) & 0xFF)
-endif
-CF = (tmp > 0xFF)
-HF = CF
-PF = Parity((tmp & 0x07) ^ B)
-```
-The interrupted behaviour is:
-```
-if <direction is increment> then
-   tmp = data + ((C + 1) & 0xFF)
-else
-   tmp = data + ((C - 1) & 0xFF)
-endif
-CF = (tmp > 0xFF)
-if (CF == 0) then
-   HF = 0
-   PF = Parity((tmp & 0x07) ^ (B & 0xF8))
-else
-   HF = (B & 0x0F) == ((data & 0x80) ? 0x00 : 0x0F)
-   PF = ?
-endif
-```
-In the CF == 1 case above, I still have not worked out how PF is set.
 
 # SCF/CCF
 
