@@ -23,9 +23,9 @@ Also the function Parity() is defined to match the Z80 parity (i.e. returns 0 fo
 
 When an LDxR / CPxR / INxR / OTxR instruction completes normally, the flags are exactly as described in the reference above. However, when they are interrupted, the interrupt handler sees some flags in a different state. 
 
-It seems the additional 5 T-states and the end of a block instruction that decrements the PC by two are also unexpectedly modifying certain flags. Normally this would not be visible, because when the instruction repeats these flags are updated again. But in this case of an interrupt these values do become visible.
+It seems the extra 5 T-states and the end of a block instruction that decrements the PC by two are also unexpectedly changing certain flags. Normally this would not be visible, because when the instruction repeats these flags are updated again. But in this case of an interrupt these values do become visible.
 
-The modifications below are expressed in terms of the additional flag modifications that happen in these extra 5 T-states.
+We now describe the **additional** flag changes that happen during these extra 5 T-states.
 
 ## LDxR / CPxR interrupted
 
