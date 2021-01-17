@@ -1,4 +1,4 @@
-**Input**|**Signal**|**Input**
+**Bit**|**Signal**|**Input**
 :-----:|:-----:|:-----:|
 0|D0|PB0
 1|D1|PB1
