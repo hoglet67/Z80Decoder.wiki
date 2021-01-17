@@ -1,21 +1,21 @@
-**Input**|**Signal**
-:-----:|:-----:
-0|D0
-1|D1
-2|D2
-3|D3
-4|D4
-5|D5
-6|D6
-7|D7
-8|/M1
-9|/RD
-10|/WR
-11|/MREQ
-12|/IORQ
-13|/WAIT
-14|/RST
-15|(CLK)
+**Input**|**Signal**|**Input**
+:-----:|:-----:|:-----:|
+0|D0|PB0
+1|D1|PB1
+2|D2|PB2
+3|D3|PB3
+4|D4|PB4
+5|D5|PB5
+6|D6|PB6
+7|D7|PB7
+8|/M1|PD0
+9|/RD|PD1
+10|/WR|PD2
+11|/MREQ|PD3
+12|/IORQ|PD4
+13|/WAIT|PD5
+14|/RST|PD6
+15|(CLK)|PD7
 
 There are command-line options to change these, but above are the recommended defaults, this makes exchanging files easier.
 
