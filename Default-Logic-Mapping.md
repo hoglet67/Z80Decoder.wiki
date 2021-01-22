@@ -1,21 +1,21 @@
-**Bit**|**Signal**|**Input**|**Z80**|
-:-----:|:-----:|:-----:|:-----:|
-0|D0|PB0|14
-1|D1|PB1|15
-2|D2|PB2|12
-3|D3|PB3|8
-4|D4|PB4|7
-5|D5|PB5|9
-6|D6|PB6|10
-7|D7|PB7|13
-8|/M1|PD0|27
-9|/RD|PD1|21
-10|/WR|PD2|22
-11|/MREQ|PD3|19
-12|/IORQ|PD4|20
-13|/WAIT|PD5|24
-14|/RST|PD6|26
-15|(CLK)|PD7|6
+**Bit**|**Signal**|**Input**|**Z80**|**Colour**|
+:-----:|:-----:|:-----:|:-----:|:-----:|
+0|D0|PB0|14|Black
+1|D1|PB1|15|Brown
+2|D2|PB2|12|Red
+3|D3|PB3|8|Orange
+4|D4|PB4|7|Yellow
+5|D5|PB5|9|Green
+6|D6|PB6|10|Blue
+7|D7|PB7|13|Violet
+8|/M1|PD0|27|White
+9|/RD|PD1|21|Grey
+10|/WR|PD2|22|Violet
+11|/MREQ|PD3|19|Blue
+12|/IORQ|PD4|20|Green
+13|/WAIT|PD5|24|Yellow
+14|/RST|PD6|26|Orange
+15|(CLK)|PD7|6|-
 
 There are command-line options to change these, but above are the recommended defaults, this makes exchanging files easier.
 
