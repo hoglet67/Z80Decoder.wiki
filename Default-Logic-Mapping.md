@@ -17,6 +17,8 @@
 14|/RST|PD6|26|Orange
 15|(CLK)|PD7|6|-
 
+[[/images/Z80_Connect.JPG|ALT TEXT]]
+
 There are command-line options to change these, but above are the recommended defaults, this makes exchanging files easier.
 
 (WAIT is only really needed to get accurate cycle counts)
