@@ -61,8 +61,20 @@ I think this issue must be one of:
 2. A polygon capture error
 3. A trap
 
-Has anyone else done any tracing of the circuitry around IFF1/IFF2?
+After further investigation, I have traced all of the logic around IFF1 and IFF2:
+https://raw.githack.com/hoglet67/Z80Decoder/master/docs/Z80/z80_iff/z80_iff.pdf
 
-Does anyone have any thoughts on this issue?
+My conclusion is that this is (1)
 
-Dave
+Looking at the size of the three transistor in the path, then node 248 would likely resolve as high. Node 181 might be ambiguous, but that does not matter.
+
+What's most important is that Node 248 is seen as high (so the effect of the EI is not lost).
+
+It's less important if Node 181 is also wrongly seen as high in this particular cycle. This is because node 135 (NMI acknowledge) is active
+for 10 cycles, so there are plenty of subsequent non-conflicting cycles where IFF1 will correctly be set to zero.
+
+So probably this is a mostly a simulation fidelity issue: we need a VDD trumps VSS rule if both appear in the list of connected nodes.
+
+Of course, that might break other things....
+
+It does seem to work though....
