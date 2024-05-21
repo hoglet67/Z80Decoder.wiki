@@ -102,3 +102,99 @@
 [[/images/st_cmos/capture13.png]]
 [[/images/st_cmos/capture14.png]]
 [[/images/st_cmos/capture15.png]]
+
+# Test Program
+
+```
+   10 INPUT "CPU NAME ";CPU$
+   20 FOR F=0 TO 1
+   30   FOR INSTR=0 TO 3
+   40     FOR CF=0 TO 1
+   50       code%=&E000
+   60       OSWRCH=&FFEE
+   70       FOR I%=0 TO 2 STEP 2
+   80         P%=code%
+   90         [OPT I%
+  100         .test
+  110         \ SET Y/X FLAGS
+  120         LD DE,&0000
+  130         .loop
+  140         PUSH DE
+  150         POP AF
+  160         ]
+  170         IF INSTR=1 THEN [OPT I%:NOP:]
+  180         IF INSTR=2 THEN [OPT I%:LD R,A:]
+  190         IF INSTR=3 THEN [OPT I%:XOR &00:]
+  200         IF CF=0 THEN [OPT I%:CCF:]
+  210         IF CF=1 THEN [OPT I%:SCF:]
+  220         [OPT I%
+  230         \ SAVE FLAGS
+  240         PUSH AF
+  250         LD A,25
+  260         CALL OSWRCH
+  270         POP HL
+  280         LD A,L
+  290         ]
+  300         IF F=0 THEN [OPT I%:AND &08:RRCA:RRCA:]
+  310         IF F=1 THEN [OPT I%:AND &20:RRCA:RRCA:RRCA:RRCA:]
+  320         [OPT I%
+  330         OR &45
+  340         XOR &02
+  350         CALL OSWRCH
+  360         LD L,D
+  370         LD H,&00
+  380         ADD HL,HL
+  390         ADD HL,HL
+  400         LD A,L
+  410         CALL OSWRCH
+  420         LD A,H
+  430         CALL OSWRCH
+  440         LD L,E
+  450         LD H,&00
+  460         ADD HL,HL
+  470         ADD HL,HL
+  480         LD A,L
+  490         CALL OSWRCH
+  500         LD A,H
+  510         CALL OSWRCH
+  520         .skip
+  530         INC E
+  540         JR NZ,loop
+  550         INC D
+  560         JR NZ,loop
+  570         RET
+  580         ]
+  590         NEXT
+  600       MODE 4
+  610       VDU 23,1,0;0;0;0;
+  620       MOVE 1100,250
+  630       DRAW 1100,100
+  640       DRAW 1250,100
+  650       MOVE 1100,250:DRAW 1080,230
+  660       MOVE 1100,250:DRAW 1120,230
+  670       MOVE 1250,100:DRAW 1230,120
+  680       MOVE 1250,100:DRAW 1230,80
+  690       VDU 31,33,26,ASC"F"
+  700       VDU 31,36,29,ASC"A"
+  710       VDU 28,32,31,39,0,30
+  720       PRINT "CPU:"'CPU$''
+  730       PRINT "TESTING:";
+  740       IF INSTR=0 PRINT "POP AF"
+  750       IF INSTR=1 PRINT "POP AF"'"NOP"
+  760       IF INSTR=2 PRINT "POP AF"'"LD R,A"
+  770       IF INSTR=3 PRINT "POP AF"'"XOR &00"
+  780       IF CF=0 PRINT "CCF" ELSE PRINT "SCF"
+  790       PRINT "PUSH AF"'
+  800       PRINT '"GRAPH:"'CHR$(ASC("X")+F);" FLAG"
+  810       PRINT '"X AXIS:"'"A:00-FF"
+  820       PRINT '"Y AXIS:"'"F:00-FF"
+  830       CALL test
+  840       REM TAKE A SCREEN SHOT
+  850       *MOTOR 1
+  860       T=TIME
+  870       REPEAT UNTIL TIME>T+20
+  880       *MOTOR 0
+  890       NEXT
+  900     NEXT
+  910   NEXT
+```
