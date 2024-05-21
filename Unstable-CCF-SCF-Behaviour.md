@@ -50,10 +50,10 @@ XOR &00
 CCF or SCF
 PUSH AF
 ```
-Of these, sequences A, B, and C cover the case where the preceding instruction doesn't update the flags, and sequence D covers the case where the preceding instruction does update the flags.
+Sequences A, B and C cover the case where the preceding instruction doesn't update the flags, and sequence D covers the case where the preceding instruction does update the flags.
 
 Note: Patrik Rak produced similar test in 2022 called [z80ccfscr](https://github.com/raxoft/z80test/blob/master/src/z80ccfscr.asm). That test exlores a smaller state space:
-* Flags in the range 40-4F, CCF
+* Flags in the range 40-4F
 * CCF only
 * Sequence A only
 
