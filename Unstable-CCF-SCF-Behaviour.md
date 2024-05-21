@@ -16,9 +16,9 @@ This page documents the observed behaviour of the undocumented X/Y flags on seve
 
 The test generates a 256x256 pixel graphic, showing the X or Y flag value for all values of F (Y axis) and A (X axis)
 
-For each CPU, a total of runs were done, varying the following:
+For each CPU, a total of 16 runs were done, varying the following:
 - X flag (bit 3) and Y flag (bit 5)
-- four different test setups
+- four different test sequences
 - CCF and SCF
 
 The four different test sequences were
