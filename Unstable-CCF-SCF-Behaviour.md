@@ -42,24 +42,45 @@ Of these, sequences A, B, and C covers the case where the preceeding instruction
 
 # Zilog NMOS
 
-[[/images/zilog_nmos/cpu.png]]
+[[/images/zilog_8644_nmos/cpu.png]]
 
-[[/images/zilog_nmos/capture0.png]]
-[[/images/zilog_nmos/capture1.png]]
-[[/images/zilog_nmos/capture2.png]]
-[[/images/zilog_nmos/capture3.png]]
-[[/images/zilog_nmos/capture4.png]]
-[[/images/zilog_nmos/capture5.png]]
-[[/images/zilog_nmos/capture6.png]]
-[[/images/zilog_nmos/capture7.png]]
-[[/images/zilog_nmos/capture8.png]]
-[[/images/zilog_nmos/capture9.png]]
-[[/images/zilog_nmos/capture10.png]]
-[[/images/zilog_nmos/capture11.png]]
-[[/images/zilog_nmos/capture12.png]]
-[[/images/zilog_nmos/capture13.png]]
-[[/images/zilog_nmos/capture14.png]]
-[[/images/zilog_nmos/capture15.png]]
+[[/images/zilog_8644_nmos/capture0.png]]
+[[/images/zilog_8644_nmos/capture1.png]]
+[[/images/zilog_8644_nmos/capture2.png]]
+[[/images/zilog_8644_nmos/capture3.png]]
+[[/images/zilog_8644_nmos/capture4.png]]
+[[/images/zilog_8644_nmos/capture5.png]]
+[[/images/zilog_8644_nmos/capture6.png]]
+[[/images/zilog_8644_nmos/capture7.png]]
+[[/images/zilog_8644_nmos/capture8.png]]
+[[/images/zilog_8644_nmos/capture9.png]]
+[[/images/zilog_8644_nmos/capture10.png]]
+[[/images/zilog_8644_nmos/capture11.png]]
+[[/images/zilog_8644_nmos/capture12.png]]
+[[/images/zilog_8644_nmos/capture13.png]]
+[[/images/zilog_8644_nmos/capture14.png]]
+[[/images/zilog_8644_nmos/capture15.png]]
+
+# Zilog NMOS
+
+[[/images/zilog_8811_nmos/cpu.png]]
+
+[[/images/zilog_8811_nmos/capture0.png]]
+[[/images/zilog_8811_nmos/capture1.png]]
+[[/images/zilog_8811_nmos/capture2.png]]
+[[/images/zilog_8811_nmos/capture3.png]]
+[[/images/zilog_8811_nmos/capture4.png]]
+[[/images/zilog_8811_nmos/capture5.png]]
+[[/images/zilog_8811_nmos/capture6.png]]
+[[/images/zilog_8811_nmos/capture7.png]]
+[[/images/zilog_8811_nmos/capture8.png]]
+[[/images/zilog_8811_nmos/capture9.png]]
+[[/images/zilog_8811_nmos/capture10.png]]
+[[/images/zilog_8811_nmos/capture11.png]]
+[[/images/zilog_8811_nmos/capture12.png]]
+[[/images/zilog_8811_nmos/capture13.png]]
+[[/images/zilog_8811_nmos/capture14.png]]
+[[/images/zilog_8811_nmos/capture15.png]]
 
 # SGS NMOS
 
