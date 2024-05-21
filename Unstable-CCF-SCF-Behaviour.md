@@ -38,7 +38,7 @@ XOR &00
 CCF or SCF
 PUSH AF
 ```
-Of these, sequences A, B, and C covers the case where the preceeding instruction doesn't update the flags, and sequence D covers the case where the flags are updated.
+Of these, sequences A, B, and C cover the case where the preceding instruction doesn't update the flags, and sequence D covers the case where the preceding instruction does update the flags.
 
 # Zilog NMOS Date Code 8039
 
