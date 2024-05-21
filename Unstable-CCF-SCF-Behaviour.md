@@ -40,7 +40,7 @@ PUSH AF
 ```
 Of these, sequences A, B, and C covers the case where the preceeding instruction doesn't update the flags, and sequence D covers the case where the flags are updated.
 
-# Zilog NMOS
+# Zilog NMOS Date Code 8644
 
 [[/images/zilog_8644_nmos/cpu.jpg]]
 
@@ -61,7 +61,7 @@ Of these, sequences A, B, and C covers the case where the preceeding instruction
 [[/images/zilog_8644_nmos/capture14.png]]
 [[/images/zilog_8644_nmos/capture15.png]]
 
-# Zilog NMOS
+# Zilog NMOS  Date Code 8811
 
 [[/images/zilog_8811_nmos/cpu.jpg]]
 
