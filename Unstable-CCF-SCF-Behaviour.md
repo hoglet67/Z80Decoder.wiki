@@ -1,3 +1,5 @@
+# Contents
+
 * [Introduction](#introduction)
 * [Zilog NMOS Date Code 8039](#zilog-nmos-date-code-8039)
 * [Zilog NMOS Date Code 8644](#zilog-nmos-date-code-8644)
