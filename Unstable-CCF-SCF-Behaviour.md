@@ -40,6 +40,27 @@ PUSH AF
 ```
 Of these, sequences A, B, and C covers the case where the preceeding instruction doesn't update the flags, and sequence D covers the case where the flags are updated.
 
+# Zilog NMOS Date Code 8039
+
+[[/images/zilog_8039_nmos/cpu.jpg]]
+
+[[/images/zilog_8039_nmos/capture0.png]]
+[[/images/zilog_8039_nmos/capture1.png]]
+[[/images/zilog_8039_nmos/capture2.png]]
+[[/images/zilog_8039_nmos/capture3.png]]
+[[/images/zilog_8039_nmos/capture4.png]]
+[[/images/zilog_8039_nmos/capture5.png]]
+[[/images/zilog_8039_nmos/capture6.png]]
+[[/images/zilog_8039_nmos/capture7.png]]
+[[/images/zilog_8039_nmos/capture8.png]]
+[[/images/zilog_8039_nmos/capture9.png]]
+[[/images/zilog_8039_nmos/capture10.png]]
+[[/images/zilog_8039_nmos/capture11.png]]
+[[/images/zilog_8039_nmos/capture12.png]]
+[[/images/zilog_8039_nmos/capture13.png]]
+[[/images/zilog_8039_nmos/capture14.png]]
+[[/images/zilog_8039_nmos/capture15.png]]
+
 # Zilog NMOS Date Code 8644
 
 [[/images/zilog_8644_nmos/cpu.jpg]]
@@ -61,7 +82,7 @@ Of these, sequences A, B, and C covers the case where the preceeding instruction
 [[/images/zilog_8644_nmos/capture14.png]]
 [[/images/zilog_8644_nmos/capture15.png]]
 
-# Zilog NMOS  Date Code 8811
+# Zilog NMOS Date Code 8811
 
 [[/images/zilog_8811_nmos/cpu.jpg]]
 
