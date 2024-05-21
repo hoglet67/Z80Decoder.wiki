@@ -105,6 +105,7 @@
 
 # Test Program
 
+The above tests were run on a 6MHz Acorn Z80 Second processor using the following program.
 ```
    10 INPUT "CPU NAME ";CPU$
    20 FOR F=0 TO 1
