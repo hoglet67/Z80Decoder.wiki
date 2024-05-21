@@ -42,7 +42,7 @@ Of these, sequences A, B, and C covers the case where the preceeding instruction
 
 # Zilog NMOS
 
-[[/images/zilog_8644_nmos/cpu.png]]
+[[/images/zilog_8644_nmos/cpu.jpg]]
 
 [[/images/zilog_8644_nmos/capture0.png]]
 [[/images/zilog_8644_nmos/capture1.png]]
@@ -63,7 +63,7 @@ Of these, sequences A, B, and C covers the case where the preceeding instruction
 
 # Zilog NMOS
 
-[[/images/zilog_8811_nmos/cpu.png]]
+[[/images/zilog_8811_nmos/cpu.jpg]]
 
 [[/images/zilog_8811_nmos/capture0.png]]
 [[/images/zilog_8811_nmos/capture1.png]]
@@ -84,7 +84,7 @@ Of these, sequences A, B, and C covers the case where the preceeding instruction
 
 # SGS NMOS
 
-[[/images/sgs_nmos/cpu.png]]
+[[/images/sgs_nmos/cpu.jpg]]
 
 [[/images/sgs_nmos/capture0.png]]
 [[/images/sgs_nmos/capture1.png]]
@@ -105,7 +105,7 @@ Of these, sequences A, B, and C covers the case where the preceeding instruction
 
 # NEC NMOS
 
-[[/images/nec_nmos/cpu.png]]
+[[/images/nec_nmos/cpu.jpg]]
 
 [[/images/nec_nmos/capture0.png]]
 [[/images/nec_nmos/capture1.png]]
@@ -126,7 +126,7 @@ Of these, sequences A, B, and C covers the case where the preceeding instruction
 
 # Zilog CMOS
 
-[[/images/zilog_cmos/cpu.png]]
+[[/images/zilog_cmos/cpu.jpg]]
 
 [[/images/zilog_cmos/capture0.png]]
 [[/images/zilog_cmos/capture1.png]]
@@ -147,7 +147,7 @@ Of these, sequences A, B, and C covers the case where the preceeding instruction
 
 # ST CMOS
 
-[[/images/st_cmos/cpu.png]]
+[[/images/st_cmos/cpu.jpg]]
 
 [[/images/st_cmos/capture0.png]]
 [[/images/st_cmos/capture1.png]]
