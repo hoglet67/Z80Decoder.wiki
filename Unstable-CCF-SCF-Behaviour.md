@@ -1,3 +1,45 @@
+# Introduction
+
+This page documents the observed behaviour of the undocumented X/Y flags on several Z80 CPUs.
+
+The test generates a 256x256 pixel graphic, showing the X or Y flag value for all values of F (Y axis) and A (X axis)
+
+For each CPU, a total of runs were done, varying the following:
+- X flag (bit 3) and Y flag (bit 5)
+- four different test setups
+- CCF and SCF
+
+The four different test sequences were
+
+Sequence A:
+```
+POP AF
+CCF or SCF
+PUSH AF
+```
+Sequence B:
+```
+POP AF
+NOP
+CCF or SCF
+PUSH AF
+```
+Sequence C:
+```
+POP AF
+LD R,A
+CCF or SCF
+PUSH AF
+```
+Sequence D:
+```
+POP AF
+XOR &00
+CCF or SCF
+PUSH AF
+```
+Of these, sequences A, B, and C covers the case where the preceeding instruction doesn't update the flags, and sequence D covers the case where the flags are updated.
+
 # Zilog NMOS
 
 [[/images/zilog_nmos/cpu.png]]
