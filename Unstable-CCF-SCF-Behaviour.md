@@ -1,3 +1,13 @@
+* [Introduction](#introduction)
+* [Zilog NMOS Date Code 8039](#zilog-nmos-date-code-8039)
+* [Zilog NMOS Date Code 8644](#zilog-nmos-date-code-8644)
+* [Zilog NMOS Date Code 8811](#zilog-nmos-date-code-88811)
+* [SGS NMOS](#sgs-nmos)
+* [NEC NMOS](#nec-nmos)
+* [Zilog CMOS](#zilog-cmos)
+* [ST CMOS](#st-cmos)
+* [Test Program](#test-program)
+
 # Introduction
 
 This page documents the observed behaviour of the undocumented X/Y flags on several Z80 CPUs.
