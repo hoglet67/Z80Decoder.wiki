@@ -3,7 +3,7 @@
 * [Introduction](#introduction)
 * [Zilog NMOS Date Code 8039](#zilog-nmos-date-code-8039)
 * [Zilog NMOS Date Code 8644](#zilog-nmos-date-code-8644)
-* [Zilog NMOS Date Code 8811](#zilog-nmos-date-code-88811)
+* [Zilog NMOS Date Code 8811](#zilog-nmos-date-code-8811)
 * [SGS NMOS](#sgs-nmos)
 * [NEC NMOS](#nec-nmos)
 * [Zilog CMOS](#zilog-cmos)
