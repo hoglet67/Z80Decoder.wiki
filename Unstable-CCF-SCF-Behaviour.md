@@ -245,10 +245,10 @@ The above tests were run on a 6MHz Acorn Z80 Second processor using the followin
   350         IF F=1 THEN [OPT I%:RRCA:RRCA:]
   360         [OPT I%
   370         AND &08
-  380         JR Z skip
+  380         JR NZ skip
   390         LD A,25
   400         CALL OSWRCH
-  410         LD A,69
+  410         LD A,71
   420         CALL OSWRCH
   430         LD L,D
   440         LD H,&00
@@ -275,40 +275,44 @@ The above tests were run on a 6MHz Acorn Z80 Second processor using the followin
   650         ]
   660         NEXT
   670       MODE 4
-  680       VDU 23,1,0;0;0;0;
-  690       MOVE 1100,250
-  700       DRAW 1100,100
-  710       DRAW 1250,100
-  720       MOVE 1100,250:DRAW 1080,230
-  730       MOVE 1100,250:DRAW 1120,230
-  740       MOVE 1250,100:DRAW 1230,120
-  750       MOVE 1250,100:DRAW 1230,80
-  760       VDU 31,33,26,ASC"F"
-  770       VDU 31,36,29,ASC"A"
-  780       VDU 28,32,31,39,0,30
-  790       PRINT "CPU:"'CPU$
-  800       VDU 31,0,3
-  810       PRINT "DATE:"'DATE$'
-  820       PRINT "CLOCK:"'SPEED$'
-  830       PRINT "TESTING:";
-  840       IF INSTR=0 PRINT "POP AF"
-  850       IF INSTR=1 PRINT "POP AF"'"NOP"
-  860       IF INSTR=2 PRINT "POP AF"'"LD R,A"
-  870       IF INSTR=3 PRINT "POP AF"'"XOR &00"
-  880       IF CF=0 PRINT "CCF" ELSE PRINT "SCF"
-  890       PRINT "PUSH AF"'
-  900       PRINT "GRAPH:"'CHR$(ASC("X")+F);" FLAG"'
-  910       PRINT "X AXIS:"'"A:00-FF"'
-  920       PRINT "Y AXIS:"'"F:00-FF"'
-  930       CALL test
-  940       REM TAKE A SCREEN SHOT
-  950       *MOTOR 1
-  960       T=TIME
-  970       REPEAT UNTIL TIME>T+20
-  980       *MOTOR 0
-  990       TIME=T
- 1000       REPEAT UNTIL TIME>T+100
- 1010       NEXT
- 1020     NEXT
- 1030   NEXT
+  680       MOVE 0,0
+  690       MOVE 1023,0
+  700       PLOT 85,0,1023
+  710       PLOT 85,1023,1023
+  720       VDU 23,1,0;0;0;0;
+  730       MOVE 1100,250
+  740       DRAW 1100,100
+  750       DRAW 1250,100
+  760       MOVE 1100,250:DRAW 1080,230
+  770       MOVE 1100,250:DRAW 1120,230
+  780       MOVE 1250,100:DRAW 1230,120
+  790       MOVE 1250,100:DRAW 1230,80
+  800       VDU 31,33,26,ASC"F"
+  810       VDU 31,36,29,ASC"A"
+  820       VDU 28,32,31,39,0,30
+  830       PRINT "CPU:"'CPU$
+  840       VDU 31,0,3
+  850       PRINT "DATE:"'DATE$'
+  860       PRINT "CLOCK:"'SPEED$'
+  870       PRINT "TESTING:";
+  880       IF INSTR=0 PRINT "POP AF"
+  890       IF INSTR=1 PRINT "POP AF"'"NOP"
+  900       IF INSTR=2 PRINT "POP AF"'"LD R,A"
+  910       IF INSTR=3 PRINT "POP AF"'"XOR &00"
+  920       IF CF=0 PRINT "CCF" ELSE PRINT "SCF"
+  930       PRINT "PUSH AF"'
+  940       PRINT "GRAPH:"'CHR$(ASC("X")+F);" FLAG"'
+  950       PRINT "X AXIS:"'"A:00-FF"'
+  960       PRINT "Y AXIS:"'"F:00-FF"'
+  970       CALL test
+  980       REM TAKE A SCREEN SHOT
+  990       *MOTOR 1
+ 1000       T=TIME
+ 1010       REPEAT UNTIL TIME>T+20
+ 1020       *MOTOR 0
+ 1030       TIME=T
+ 1040       REPEAT UNTIL TIME>T+100
+ 1050       NEXT
+ 1060     NEXT
+ 1070   NEXT
 ```
