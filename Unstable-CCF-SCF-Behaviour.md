@@ -7,7 +7,7 @@
 
 # Introduction
 
-This page documents the observed behaviour of the undocumented X/Y flags on several Z80 CPUs at three different clock speeds (2.0 MHz, 3.5 MHz and 6.0 MHz).
+This page documents the observed behaviour of the undocumented X/Y flags on several Z80 CPUs. The tests were performed on an Acorn Z80 Second Processor, at three different clock speeds: 2.0 MHz, 3.5 MHz and 6.0 MHz.
 
 The test generates a 256x256 pixel graphic, showing the X or Y flag value for all values of F (Y axis) and A (X axis)
 
