@@ -84,7 +84,7 @@ Four of the CPUs exhibited stable behaviour at all frequencies we tested:
 * Zilog NMOS Date Code 8039 (pattern A)
 * Zilog NMOS Date Code 8811 (pattern B)
 
-The results for the first three of these were identical.
+The results for the first three of these were identical, and depended on the "Q factor" (i.e. whether or not the preceding instruction modifed that flags). The last of the was different, in that it did not depend on the "Q factor".
 
 Three of the CPUs exhibited unstable behaviour:
 * Zilog NMOS Date Code 8634
