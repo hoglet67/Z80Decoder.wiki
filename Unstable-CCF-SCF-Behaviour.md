@@ -78,7 +78,18 @@ You can explore the results on the following pages:
 
 # Conclusions
 
-TODO: More to come...
+Four of the CPUs exhibited stable behaviour at all frequencies:
+* SGS NMOS (pattern A)
+* Zilog CMOS (pattern A)
+* Zilog NMOS Date Code 8039 (pattern A)
+* Zilog NMOS Date Code 8811 (pattern B)
+
+The results for the first three of these were identical.
+
+Three of the CPUs exhibited unstable behaviour:
+* Zilog NMOS Date Code 8634
+* ST CMOS
+* NEC NMOS
 
 One of the most interesting results is the behaviour of the NEC NMOS CPU is very much clock speed dependant.
 
