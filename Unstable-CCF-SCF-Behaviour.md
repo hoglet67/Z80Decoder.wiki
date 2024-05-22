@@ -9,9 +9,9 @@
 
 This page documents the observed behaviour of the undocumented X/Y flags on several Z80 CPUs. The tests were performed on an Acorn Z80 Second Processor, at three different clock speeds: 2.0 MHz, 3.5 MHz and 6.0 MHz.
 
-The test generates a 256x256 pixel graphic, showing the X or Y flag value for all values of F (Y axis) and A (X axis)
+The case test generates a 256x256 pixel graphic, showing the X or Y flag value for all values of F (Y axis) and A (X axis)
 
-For each CPU, a total of 16 runs were done, varying the following:
+For each CPU, a total of 16 test cases were generated, varying the following:
 - plotting the X flag (bit 3) and the Y flag (bit 5)
 - testing CCF and SCF
 - testing with four different instruction sequences
