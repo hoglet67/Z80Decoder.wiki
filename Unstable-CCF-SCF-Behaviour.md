@@ -78,7 +78,7 @@ You can explore the results on the following pages:
 
 # Conclusions
 
-Four of the CPUs exhibited stable behaviour at all frequencies:
+Four of the CPUs exhibited stable behaviour at all frequencies we tested:
 * SGS NMOS (pattern A)
 * Zilog CMOS (pattern A)
 * Zilog NMOS Date Code 8039 (pattern A)
