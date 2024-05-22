@@ -1,18 +1,13 @@
 # Contents
 
 * [Introduction](#introduction)
-* [Zilog NMOS Date Code 8039](#zilog-nmos-date-code-8039)
-* [Zilog NMOS Date Code 8644](#zilog-nmos-date-code-8644)
-* [Zilog NMOS Date Code 8811](#zilog-nmos-date-code-8811)
-* [SGS NMOS](#sgs-nmos)
-* [NEC NMOS](#nec-nmos)
-* [Zilog CMOS](#zilog-cmos)
-* [ST CMOS](#st-cmos)
+* [Results](#results)
+* [Conclusions](#conclusions)
 * [Test Program](#test-program)
 
 # Introduction
 
-This page documents the observed behaviour of the undocumented X/Y flags on several Z80 CPUs.
+This page documents the observed behaviour of the undocumented X/Y flags on several Z80 CPUs at three different clock speeds (2.0 MHz, 3.5 MHz and 6.0 MHz).
 
 The test generates a 256x256 pixel graphic, showing the X or Y flag value for all values of F (Y axis) and A (X axis)
 
@@ -57,152 +52,51 @@ Note: Patrik Rak produced similar test in 2022 called [z80ccfscr](https:/github.
 * CCF only
 * Sequence A only
 
-# Zilog NMOS Date Code 8039
+# Results
 
-[[/images/zilog_nmos_8039/cpu.jpg]]
+You can explore the results on the following pages:
 
-[[/images/zilog_nmos_8039/3_5MHz/capture0.png]]
-[[/images/zilog_nmos_8039/3_5MHz/capture1.png]]
-[[/images/zilog_nmos_8039/3_5MHz/capture2.png]]
-[[/images/zilog_nmos_8039/3_5MHz/capture3.png]]
-[[/images/zilog_nmos_8039/3_5MHz/capture4.png]]
-[[/images/zilog_nmos_8039/3_5MHz/capture5.png]]
-[[/images/zilog_nmos_8039/3_5MHz/capture6.png]]
-[[/images/zilog_nmos_8039/3_5MHz/capture7.png]]
-[[/images/zilog_nmos_8039/3_5MHz/capture8.png]]
-[[/images/zilog_nmos_8039/3_5MHz/capture9.png]]
-[[/images/zilog_nmos_8039/3_5MHz/capture10.png]]
-[[/images/zilog_nmos_8039/3_5MHz/capture11.png]]
-[[/images/zilog_nmos_8039/3_5MHz/capture12.png]]
-[[/images/zilog_nmos_8039/3_5MHz/capture13.png]]
-[[/images/zilog_nmos_8039/3_5MHz/capture14.png]]
-[[/images/zilog_nmos_8039/3_5MHz/capture15.png]]
+## Organized by CPU
 
-# Zilog NMOS Date Code 8644
+* [[Results Zilog NMOS Date Code 8039]]
+* [[Results Zilog NMOS Date Code 8644]]
+* [[Results Zilog NMOS Date Code 8811]]
+* [[Results SGS NMOS]]
+* [[Results NEC NMOS]]
+* [[Results Zilog CMOS]]
+* [[Results ST CMOS]]
 
-[[/images/zilog_nmos_8644/cpu.jpg]]
+## Organized by Clock Speed
 
-[[/images/zilog_nmos_8644/3_5MHz/capture0.png]]
-[[/images/zilog_nmos_8644/3_5MHz/capture1.png]]
-[[/images/zilog_nmos_8644/3_5MHz/capture2.png]]
-[[/images/zilog_nmos_8644/3_5MHz/capture3.png]]
-[[/images/zilog_nmos_8644/3_5MHz/capture4.png]]
-[[/images/zilog_nmos_8644/3_5MHz/capture5.png]]
-[[/images/zilog_nmos_8644/3_5MHz/capture6.png]]
-[[/images/zilog_nmos_8644/3_5MHz/capture7.png]]
-[[/images/zilog_nmos_8644/3_5MHz/capture8.png]]
-[[/images/zilog_nmos_8644/3_5MHz/capture9.png]]
-[[/images/zilog_nmos_8644/3_5MHz/capture10.png]]
-[[/images/zilog_nmos_8644/3_5MHz/capture11.png]]
-[[/images/zilog_nmos_8644/3_5MHz/capture12.png]]
-[[/images/zilog_nmos_8644/3_5MHz/capture13.png]]
-[[/images/zilog_nmos_8644/3_5MHz/capture14.png]]
-[[/images/zilog_nmos_8644/3_5MHz/capture15.png]]
+* [[Results 2.0 MHz]]
+* [[Results 3.5 MHz]]
+* [[Results 6.0 MHz]]
 
-# Zilog NMOS Date Code 8811
+## Everything
 
-[[/images/zilog_nmos_8811/cpu.jpg]]
+* [[Results All]]
 
-[[/images/zilog_nmos_8811/3_5MHz/capture0.png]]
-[[/images/zilog_nmos_8811/3_5MHz/capture1.png]]
-[[/images/zilog_nmos_8811/3_5MHz/capture2.png]]
-[[/images/zilog_nmos_8811/3_5MHz/capture3.png]]
-[[/images/zilog_nmos_8811/3_5MHz/capture4.png]]
-[[/images/zilog_nmos_8811/3_5MHz/capture5.png]]
-[[/images/zilog_nmos_8811/3_5MHz/capture6.png]]
-[[/images/zilog_nmos_8811/3_5MHz/capture7.png]]
-[[/images/zilog_nmos_8811/3_5MHz/capture8.png]]
-[[/images/zilog_nmos_8811/3_5MHz/capture9.png]]
-[[/images/zilog_nmos_8811/3_5MHz/capture10.png]]
-[[/images/zilog_nmos_8811/3_5MHz/capture11.png]]
-[[/images/zilog_nmos_8811/3_5MHz/capture12.png]]
-[[/images/zilog_nmos_8811/3_5MHz/capture13.png]]
-[[/images/zilog_nmos_8811/3_5MHz/capture14.png]]
-[[/images/zilog_nmos_8811/3_5MHz/capture15.png]]
+# Conclusions
 
-# SGS NMOS
+TODO: More to come...
 
-[[/images/sgs_nmos/cpu.jpg]]
+One of the most interesting results is the behaviour of the NEC NMOS CPU is very much clock speed dependant.
 
-[[/images/sgs_nmos/3_5MHz/capture0.png]]
-[[/images/sgs_nmos/3_5MHz/capture1.png]]
-[[/images/sgs_nmos/3_5MHz/capture2.png]]
-[[/images/sgs_nmos/3_5MHz/capture3.png]]
-[[/images/sgs_nmos/3_5MHz/capture4.png]]
-[[/images/sgs_nmos/3_5MHz/capture5.png]]
-[[/images/sgs_nmos/3_5MHz/capture6.png]]
-[[/images/sgs_nmos/3_5MHz/capture7.png]]
-[[/images/sgs_nmos/3_5MHz/capture8.png]]
-[[/images/sgs_nmos/3_5MHz/capture9.png]]
-[[/images/sgs_nmos/3_5MHz/capture10.png]]
-[[/images/sgs_nmos/3_5MHz/capture11.png]]
-[[/images/sgs_nmos/3_5MHz/capture12.png]]
-[[/images/sgs_nmos/3_5MHz/capture13.png]]
-[[/images/sgs_nmos/3_5MHz/capture14.png]]
-[[/images/sgs_nmos/3_5MHz/capture15.png]]
+Here's just one example:
 
-# NEC NMOS
+At 2.0 MHz:
 
-[[/images/nec_nmos/cpu.jpg]]
+[[/images/nec_nmos/2_0MHz/capture11.png]]
 
-[[/images/nec_nmos/3_5MHz/capture0.png]]
-[[/images/nec_nmos/3_5MHz/capture1.png]]
-[[/images/nec_nmos/3_5MHz/capture2.png]]
-[[/images/nec_nmos/3_5MHz/capture3.png]]
-[[/images/nec_nmos/3_5MHz/capture4.png]]
-[[/images/nec_nmos/3_5MHz/capture5.png]]
-[[/images/nec_nmos/3_5MHz/capture6.png]]
-[[/images/nec_nmos/3_5MHz/capture7.png]]
-[[/images/nec_nmos/3_5MHz/capture8.png]]
-[[/images/nec_nmos/3_5MHz/capture9.png]]
-[[/images/nec_nmos/3_5MHz/capture10.png]]
+At 3.5 MHz:
+
 [[/images/nec_nmos/3_5MHz/capture11.png]]
-[[/images/nec_nmos/3_5MHz/capture12.png]]
-[[/images/nec_nmos/3_5MHz/capture13.png]]
-[[/images/nec_nmos/3_5MHz/capture14.png]]
-[[/images/nec_nmos/3_5MHz/capture15.png]]
 
-# Zilog CMOS
+At 6.0 MHz:
 
-[[/images/zilog_cmos/cpu.jpg]]
+[[/images/nec_nmos/6_0MHz/capture11.png]]
 
-[[/images/zilog_cmos/3_5MHz/capture0.png]]
-[[/images/zilog_cmos/3_5MHz/capture1.png]]
-[[/images/zilog_cmos/3_5MHz/capture2.png]]
-[[/images/zilog_cmos/3_5MHz/capture3.png]]
-[[/images/zilog_cmos/3_5MHz/capture4.png]]
-[[/images/zilog_cmos/3_5MHz/capture5.png]]
-[[/images/zilog_cmos/3_5MHz/capture6.png]]
-[[/images/zilog_cmos/3_5MHz/capture7.png]]
-[[/images/zilog_cmos/3_5MHz/capture8.png]]
-[[/images/zilog_cmos/3_5MHz/capture9.png]]
-[[/images/zilog_cmos/3_5MHz/capture10.png]]
-[[/images/zilog_cmos/3_5MHz/capture11.png]]
-[[/images/zilog_cmos/3_5MHz/capture12.png]]
-[[/images/zilog_cmos/3_5MHz/capture13.png]]
-[[/images/zilog_cmos/3_5MHz/capture14.png]]
-[[/images/zilog_cmos/3_5MHz/capture15.png]]
-
-# ST CMOS
-
-[[/images/st_cmos/cpu.jpg]]
-
-[[/images/st_cmos/3_5MHz/capture0.png]]
-[[/images/st_cmos/3_5MHz/capture1.png]]
-[[/images/st_cmos/3_5MHz/capture2.png]]
-[[/images/st_cmos/3_5MHz/capture3.png]]
-[[/images/st_cmos/3_5MHz/capture4.png]]
-[[/images/st_cmos/3_5MHz/capture5.png]]
-[[/images/st_cmos/3_5MHz/capture6.png]]
-[[/images/st_cmos/3_5MHz/capture7.png]]
-[[/images/st_cmos/3_5MHz/capture8.png]]
-[[/images/st_cmos/3_5MHz/capture9.png]]
-[[/images/st_cmos/3_5MHz/capture10.png]]
-[[/images/st_cmos/3_5MHz/capture11.png]]
-[[/images/st_cmos/3_5MHz/capture12.png]]
-[[/images/st_cmos/3_5MHz/capture13.png]]
-[[/images/st_cmos/3_5MHz/capture14.png]]
-[[/images/st_cmos/3_5MHz/capture15.png]]
+In this case it looks like X and Y flags come from floating nets that are slowly discharging over time.
 
 # Test Program
 
