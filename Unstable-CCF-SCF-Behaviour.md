@@ -208,95 +208,107 @@ Note: Patrik Rak produced similar test in 2022 called [z80ccfscr](https://github
 
 The above tests were run on a 6MHz Acorn Z80 Second processor using the following program.
 ```
-   10 INPUT "CPU NAME ";CPU$
-   20 FOR F=0 TO 1
-   30   FOR INSTR=0 TO 3
-   40     FOR CF=0 TO 1
-   50       code%=&E000
-   60       OSWRCH=&FFEE
-   70       FOR I%=0 TO 2 STEP 2
-   80         P%=code%
-   90         [OPT I%
-  100         .test
-  110         \ SET Y/X FLAGS
-  120         LD DE,&0000
-  130         .loop
-  140         PUSH DE
-  150         POP AF
-  160         ]
-  170         IF INSTR=1 THEN [OPT I%:NOP:]
-  180         IF INSTR=2 THEN [OPT I%:LD R,A:]
-  190         IF INSTR=3 THEN [OPT I%:XOR &00:]
-  200         IF CF=0 THEN [OPT I%:CCF:]
-  210         IF CF=1 THEN [OPT I%:SCF:]
-  220         [OPT I%
-  230         \ SAVE FLAGS
-  240         PUSH AF
-  250         LD A,25
-  260         CALL OSWRCH
-  270         POP HL
-  280         LD A,L
-  290         ]
-  300         IF F=0 THEN [OPT I%:AND &08:RRCA:RRCA:]
-  310         IF F=1 THEN [OPT I%:AND &20:RRCA:RRCA:RRCA:RRCA:]
-  320         [OPT I%
-  330         OR &45
-  340         XOR &02
-  350         CALL OSWRCH
-  360         LD L,D
-  370         LD H,&00
-  380         ADD HL,HL
-  390         ADD HL,HL
-  400         LD A,L
-  410         CALL OSWRCH
-  420         LD A,H
-  430         CALL OSWRCH
-  440         LD L,E
-  450         LD H,&00
+   10 MODE 4
+   20 INPUT "CPU NAME ";CPU$
+   30 INPUT "DATE CODE ";DATE$
+   40 INPUT "CLOCK SPEED ";SPEED$
+   50 FOR F=0 TO 1
+   60   FOR INSTR=0 TO 3
+   70     FOR CF=0 TO 1
+   80       code%=&E000
+   90       OSWRCH=&FFEE
+  100       FOR I%=0 TO 2 STEP 2
+  110         P%=code%
+  120         [OPT I%
+  130         .test
+  140         \ SET Y/X FLAGS
+  150         LD DE,&0000
+  160         .loop
+  170         PUSH DE
+  180         PUSH DE
+  190         POP AF
+  200         NOP
+  210         NOP
+  220         POP AF
+  230         ]
+  240         IF INSTR=1 THEN [OPT I%:NOP:]
+  250         IF INSTR=2 THEN [OPT I%:LD R,A:]
+  260         IF INSTR=3 THEN [OPT I%:XOR &00:]
+  270         IF CF=0 THEN [OPT I%:CCF:]
+  280         IF CF=1 THEN [OPT I%:SCF:]
+  290         [OPT I%
+  300         \ SAVE FLAGS
+  310         PUSH AF
+  320         POP HL
+  330         LD A,L
+  340         ]
+  350         IF F=1 THEN [OPT I%:RRCA:RRCA:]
+  360         [OPT I%
+  370         AND &08
+  380         JR Z skip
+  390         LD A,25
+  400         CALL OSWRCH
+  410         LD A,69
+  420         CALL OSWRCH
+  430         LD L,D
+  440         LD H,&00
+  450         ADD HL,HL
   460         ADD HL,HL
-  470         ADD HL,HL
-  480         LD A,L
-  490         CALL OSWRCH
-  500         LD A,H
-  510         CALL OSWRCH
-  520         .skip
-  530         INC E
-  540         JR NZ,loop
-  550         INC D
-  560         JR NZ,loop
-  570         RET
-  580         ]
-  590         NEXT
-  600       MODE 4
-  610       VDU 23,1,0;0;0;0;
-  620       MOVE 1100,250
-  630       DRAW 1100,100
-  640       DRAW 1250,100
-  650       MOVE 1100,250:DRAW 1080,230
-  660       MOVE 1100,250:DRAW 1120,230
-  670       MOVE 1250,100:DRAW 1230,120
-  680       MOVE 1250,100:DRAW 1230,80
-  690       VDU 31,33,26,ASC"F"
-  700       VDU 31,36,29,ASC"A"
-  710       VDU 28,32,31,39,0,30
-  720       PRINT "CPU:"'CPU$''
-  730       PRINT "TESTING:";
-  740       IF INSTR=0 PRINT "POP AF"
-  750       IF INSTR=1 PRINT "POP AF"'"NOP"
-  760       IF INSTR=2 PRINT "POP AF"'"LD R,A"
-  770       IF INSTR=3 PRINT "POP AF"'"XOR &00"
-  780       IF CF=0 PRINT "CCF" ELSE PRINT "SCF"
-  790       PRINT "PUSH AF"'
-  800       PRINT '"GRAPH:"'CHR$(ASC("X")+F);" FLAG"
-  810       PRINT '"X AXIS:"'"A:00-FF"
-  820       PRINT '"Y AXIS:"'"F:00-FF"
-  830       CALL test
-  840       REM TAKE A SCREEN SHOT
-  850       *MOTOR 1
-  860       T=TIME
-  870       REPEAT UNTIL TIME>T+20
-  880       *MOTOR 0
-  890       NEXT
-  900     NEXT
-  910   NEXT
+  470         LD A,L
+  480         CALL OSWRCH
+  490         LD A,H
+  500         CALL OSWRCH
+  510         LD L,E
+  520         LD H,&00
+  530         ADD HL,HL
+  540         ADD HL,HL
+  550         LD A,L
+  560         CALL OSWRCH
+  570         LD A,H
+  580         CALL OSWRCH
+  590         .skip
+  600         INC E
+  610         JR NZ,loop
+  620         INC D
+  630         JR NZ,loop
+  640         RET
+  650         ]
+  660         NEXT
+  670       MODE 4
+  680       VDU 23,1,0;0;0;0;
+  690       MOVE 1100,250
+  700       DRAW 1100,100
+  710       DRAW 1250,100
+  720       MOVE 1100,250:DRAW 1080,230
+  730       MOVE 1100,250:DRAW 1120,230
+  740       MOVE 1250,100:DRAW 1230,120
+  750       MOVE 1250,100:DRAW 1230,80
+  760       VDU 31,33,26,ASC"F"
+  770       VDU 31,36,29,ASC"A"
+  780       VDU 28,32,31,39,0,30
+  790       PRINT "CPU:"'CPU$
+  800       VDU 31,0,3
+  810       PRINT "DATE:"'DATE$'
+  820       PRINT "CLOCK:"'SPEED$'
+  830       PRINT "TESTING:";
+  840       IF INSTR=0 PRINT "POP AF"
+  850       IF INSTR=1 PRINT "POP AF"'"NOP"
+  860       IF INSTR=2 PRINT "POP AF"'"LD R,A"
+  870       IF INSTR=3 PRINT "POP AF"'"XOR &00"
+  880       IF CF=0 PRINT "CCF" ELSE PRINT "SCF"
+  890       PRINT "PUSH AF"'
+  900       PRINT "GRAPH:"'CHR$(ASC("X")+F);" FLAG"'
+  910       PRINT "X AXIS:"'"A:00-FF"'
+  920       PRINT "Y AXIS:"'"F:00-FF"'
+  930       CALL test
+  940       REM TAKE A SCREEN SHOT
+  950       *MOTOR 1
+  960       T=TIME
+  970       REPEAT UNTIL TIME>T+20
+  980       *MOTOR 0
+  990       TIME=T
+ 1000       REPEAT UNTIL TIME>T+100
+ 1010       NEXT
+ 1020     NEXT
+ 1030   NEXT
 ```
