@@ -137,8 +137,8 @@ if <previous instruction modified the flags> then
    YF = A.5
    XF = A.3
 else
-   YF = (YF & A.5) | random
-   XF = (XF & A.3) | random
+   YF = (YF | random) & A.5
+   XF = (XF | random) & A.3
 endif
 ```
 You can see the effect of this random element in the test results:
