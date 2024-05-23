@@ -198,7 +198,7 @@ I have some more processors that I plan to test:
 
 # Test Program
 
-The above tests were run on a 6MHz Acorn Z80 Second processor using the following program.
+The above tests were run on a Acorn Z80 Second processor using the following BASIC/assembly language program.
 ```
    10 MODE 4
    20 INPUT "CPU NAME ";CPU$
