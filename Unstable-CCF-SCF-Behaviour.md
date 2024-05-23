@@ -81,7 +81,7 @@ You can explore the results on the following pages:
 
 ## Stable Behaviours
 
-Four of the processors exhibited stable behabiour, with no random element, and that remainedthe same as the clock speed was varied.
+Four of the processors exhibited stable behabiour, with no random element, and consistent as the clock speed was varied.
 
 Three of these four processors behaved identically:
 * Zilog NMOS with date Code 8039 (the oldest Zilog tested)
