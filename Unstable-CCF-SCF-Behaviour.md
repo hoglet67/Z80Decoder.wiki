@@ -3,15 +3,16 @@
 * [Introduction](#introduction)
 * [Results](#results)
 * [Conclusions](#conclusions)
+* [Further Work](#further-work)
 * [Test Program](#test-program)
 
 # Introduction
 
-This page documents the behaviour of the undocumented X/Y flags following a CCF/SCF instruction. The tests were performed on an Acorn Z80 Second Processor, at three different clock speeds: 2.0 MHz, 3.5 MHz and 6.0 MHz. NMOS and CMOS parts were tested, from Zilog, NEC and SGS/ST.
+This page documents the behaviour of the undocumented X/Y flags following a CCF/SCF instruction. The tests were performed on an Acorn Z80 Second Processor, at three different clock speeds: 2.0 MHz, 3.5 MHz and 6.0 MHz. NMOS and CMOS Z80 processors were tested, from Zilog, NEC and SGS/ST.
 
 The test renders a 256x256 pixel graphic that shows the X or Y flag value for all values of F (Y axis) and A (X axis)
 
-For each CPU, a total of 16 test cases were generated, varying the following:
+For each processor, a total of 16 test cases were generated, varying the following:
 - plotting the X flag (bit 3) and the Y flag (bit 5)
 - testing CCF and SCF
 - testing with four different instruction sequences
@@ -56,7 +57,7 @@ Note: Patrik Rak produced similar test in 2022 called [z80ccfscr](https:/github.
 
 You can explore the results on the following pages:
 
-## Organized by CPU
+## Organized by Processor
 
 * [[Results Zilog NMOS Date Code 8039]]
 * [[Results Zilog NMOS Date Code 8644]]
@@ -78,13 +79,16 @@ You can explore the results on the following pages:
 
 # Conclusions
 
-Four of the CPUs exhibited stable behaviour at all frequencies we tested:
-* SGS NMOS (pattern A)
-* Zilog CMOS (pattern A)
-* Zilog NMOS Date Code 8039 (pattern A)
-* Zilog NMOS Date Code 8811 (pattern B)
+## Stable Behaviours
 
-Pattern A is:
+Four of the processors exhibited stable behabiour, with no random element, and that remainedthe same as the clock speed was varied.
+
+Three of these four processors behaved identically:
+* Zilog NMOS with date Code 8039 (the oldest Zilog tested)
+* Zilog CMOS
+* SGS NMOS
+
+We will refer to this behaviour as "pattern A":
 ```
 if <previous instruction modified the flags> then
    YF = A.5
@@ -94,20 +98,27 @@ else
    XF = XF | A.3
 endif
 ```
-This is the expected behaviour, discovered by Partik Rak in 2012. It depends on the whether or not the preceding instruction modifes the flags. This is commonly known as the "Q factor".
+This is the behaviour discovered by Partik Rak in 2012. It depends on the whether or not the preceding instruction modifes the flags. This is commonly known as the "Q factor".
 
-Pattern B is much simpler, and doesn't depend on the "Q factor":
+The fouth processor that was stable was the Zilog NMOS processor with date code 8811. This exhibited a different, much simpler, form of stable behaviour. 
+
+We will refer to this behaviour as "pattern B":
 ```
 YF = A.5
 XF = A.3
 ```
+This is a degenerate form of pattern "A", which doesn't depend on the "Q factor".
 
-Three of the CPUs exhibited unstable behaviour:
-* Zilog NMOS Date Code 8634
+Note: This processor is genuine and was the original processor from a Specttrum +2B. The date code matches a photo on wikikedia [link](https://upload.wikimedia.org/wikipedia/commons/b/bb/Sinclair_ZX_Spectrum_%2B2B_Z70833_Issue_1_Motherboard.jpg)
+
+## Unstable Behaviours
+
+Three of the processors exhibited unstable behaviour, where these was some kind of random element:
+* Zilog NMOS with date code 8634
 * ST CMOS
 * NEC NMOS
 
-The Zilog NMOS 8634 processor displays an unstable form of pattern A:
+The Zilog NMOS processor with date code 8634 displayed an unstable form of pattern A:
 ```
 if <previous instruction modified the flags> then
    YF = A.5
@@ -120,8 +131,7 @@ endif
 You can see the effect of this random element in the test results:
 [[/images/zilog_nmos_8644/6_0MHz/capture11.png]]
 
-
-The NEC NMOS processor displays an unstable form of:
+The NEC NMOS processor displays alightly different unstable form of pattern A:
 ```
 if <previous instruction modified the flags> then
    YF = A.5
@@ -148,30 +158,40 @@ At 6.0 MHz:
 
 [[/images/nec_nmos/6_0MHz/capture11.png]]
 
-As the clock speed increases. the behaviour tends towards:
+This is consistent with the charge on an internal node slowly leaking away.
+
+At low (decreasing) clock speeds the behaviour tends towards pattern "B":
+```
+   YF = A.5
+   XF = A.3
+```
+At high (increasing) clock speeds the behaviour tends towards:
 ```
 if <previous instruction modified the flags> then
    YF = A.5
    XF = A.3
 else
-   YF = (YF & A.5) | random
-   XF = (XF & A.3) | random
+   YF = YF & A.5
+   XF = XF & A.3
 endif
 ```
-
-The ST CMOS shows yet another pattern: the Y flags is stable, and the X flag is unstable:
+The ST CMOS processor shows yet another variation: the Y flag is stable and the X flag is unstable:
 ```
 if <previous instruction modified the flags> then
    YF = A.5
    XF = A.3
 else
    YF = YF (i.e. unchanged)
-   XF = 
+   XF = A.3 | random.
 endif
 ```
+It's quite likely that if we tested more processors we would discover further varations.
 
+# Further work
 
-
+I have some more processors that I plan to test:
+- an NEC D70008AC-6 (CMOS)
+- further Zilog (NMOS) with different date codes
 
 # Test Program
 
