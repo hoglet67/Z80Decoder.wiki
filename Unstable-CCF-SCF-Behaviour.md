@@ -7,9 +7,9 @@
 
 # Introduction
 
-This page documents the observed behaviour of the undocumented X/Y flags on several Z80 CPUs. The tests were performed on an Acorn Z80 Second Processor, at three different clock speeds: 2.0 MHz, 3.5 MHz and 6.0 MHz.
+This page documents the behaviour of the undocumented X/Y flags following a CCF/SCF instruction. The tests were performed on an Acorn Z80 Second Processor, at three different clock speeds: 2.0 MHz, 3.5 MHz and 6.0 MHz. NMOS and CMOS parts were tested, from Zilog, NEC and SGS/ST.
 
-The case test generates a 256x256 pixel graphic, showing the X or Y flag value for all values of F (Y axis) and A (X axis)
+The test renders a 256x256 pixel graphic that shows the X or Y flag value for all values of F (Y axis) and A (X axis)
 
 For each CPU, a total of 16 test cases were generated, varying the following:
 - plotting the X flag (bit 3) and the Y flag (bit 5)
@@ -84,16 +84,57 @@ Four of the CPUs exhibited stable behaviour at all frequencies we tested:
 * Zilog NMOS Date Code 8039 (pattern A)
 * Zilog NMOS Date Code 8811 (pattern B)
 
-The results for the first three of these were identical, and depended on the "Q factor" (i.e. whether or not the preceding instruction modifed that flags). The last of the was different, in that it did not depend on the "Q factor".
+Pattern A is:
+```
+if <previous instruction modified the flags> then
+   YF = A.5
+   XF = A.3
+else
+   YF = YF | A.5
+   XF = XF | A.3
+endif
+```
+This is the expected behaviour, discovered by Partik Rak in 2012. It depends on the whether or not the preceding instruction modifes the flags. This is commonly known as the "Q factor".
+
+Pattern B is much simpler, and doesn't depend on the "Q factor":
+```
+YF = A.5
+XF = A.3
+```
 
 Three of the CPUs exhibited unstable behaviour:
 * Zilog NMOS Date Code 8634
 * ST CMOS
 * NEC NMOS
 
-One of the most interesting results is the behaviour of the NEC NMOS CPU is very much clock speed dependant.
+The Zilog NMOS 8634 processor displays an unstable form of pattern A:
+```
+if <previous instruction modified the flags> then
+   YF = A.5
+   XF = A.3
+else
+   YF = (YF & random) | A.5
+   XF = (XF & random) | A.3
+endif
+```
+You can see the effect of this random element in the test results:
+[[/images/zilog_nmos_8644/6_0MHz/capture11.png]]
 
-Here's just one example:
+
+The NEC NMOS processor displays an unstable form of:
+```
+if <previous instruction modified the flags> then
+   YF = A.5
+   XF = A.3
+else
+   YF = (YF & A.5) | random
+   XF = (XF & A.3) | random
+endif
+```
+You can see the effect of this random element in the test results:
+[[/images/nec_nmos/3_5MHz/capture11.png]]
+
+What's interesing is the random factor here is clearly clock speed dependant.
 
 At 2.0 MHz:
 
@@ -107,7 +148,30 @@ At 6.0 MHz:
 
 [[/images/nec_nmos/6_0MHz/capture11.png]]
 
-In this case it looks like X and Y flags come from floating nets that are slowly discharging over time.
+As the clock speed increases. the behaviour tends towards:
+```
+if <previous instruction modified the flags> then
+   YF = A.5
+   XF = A.3
+else
+   YF = (YF & A.5) | random
+   XF = (XF & A.3) | random
+endif
+```
+
+The ST CMOS shows yet another pattern: the Y flags is stable, and the X flag is unstable:
+```
+if <previous instruction modified the flags> then
+   YF = A.5
+   XF = A.3
+else
+   YF = YF (i.e. unchanged)
+   XF = 
+endif
+```
+
+
+
 
 # Test Program
 
