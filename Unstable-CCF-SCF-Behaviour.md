@@ -128,7 +128,7 @@ else
    XF = (XF & random) | A.3
 endif
 ```
-You can see the effect of this random element in the test results:
+You can see the effect of the random element in this test result:
 [[/images/zilog_nmos_8644/6_0MHz/capture11.png]]
 
 The NEC NMOS processor displayed a different form of unstable behaviour:
@@ -141,7 +141,7 @@ else
    XF = (XF | random) & A.3
 endif
 ```
-You can see the effect of this random element in the test results:
+You can see the effect of the random element in this test result:
 [[/images/nec_nmos/3_5MHz/capture11.png]]
 
 What's interesing is the random factor here is clearly clock speed dependant.
@@ -182,9 +182,12 @@ if <previous instruction modified the flags> then
    XF = A.3
 else
    YF = YF (i.e. unchanged)
-   XF = A.3 | random.
+   XF = (XF & random) | A.3
 endif
 ```
+You can see the effect of the random element in this test result:
+[[/images/st_cmos/6_0MHz/capture3.png]]
+
 It's quite likely that if we tested more processors we would discover further varations.
 
 # Further work
