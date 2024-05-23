@@ -131,7 +131,7 @@ endif
 You can see the effect of this random element in the test results:
 [[/images/zilog_nmos_8644/6_0MHz/capture11.png]]
 
-The NEC NMOS processor displays alightly different unstable form of pattern A:
+The NEC NMOS processor displayed a different form of unstable behaviour:
 ```
 if <previous instruction modified the flags> then
    YF = A.5
