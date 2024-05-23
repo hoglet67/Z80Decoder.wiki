@@ -113,7 +113,7 @@ Note: This processor is genuine and was the original processor from a Specttrum 
 
 ## Unstable Behaviours
 
-Three of the processors exhibited unstable behaviour, where these was some kind of random element:
+Three of the processors exhibited unstable behaviour, where there was some kind of random element:
 * Zilog NMOS with date code 8634
 * ST CMOS
 * NEC NMOS
