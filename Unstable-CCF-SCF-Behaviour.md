@@ -98,7 +98,7 @@ else
    XF = XF | A.3
 endif
 ```
-This is the behaviour discovered by Partik Rak in 2012. It depends on the whether or not the preceding instruction modifes the flags. This is commonly known as the "Q factor".
+This is the behaviour discovered by Patrik Rak in 2012. It depends on the whether or not the preceding instruction modifes the flags. This is commonly known as the "Q factor".
 
 The fouth processor that was stable was the Zilog NMOS processor with date code 8811. This exhibited a different, much simpler, form of stable behaviour. 
 
