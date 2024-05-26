@@ -66,6 +66,7 @@ You can explore the results on the following pages:
 * [[Results NEC NMOS]]
 * [[Results Zilog CMOS]]
 * [[Results ST CMOS]]
+* [[Results NEC CMOS]]
 
 ## Organized by Clock Speed
 
@@ -100,7 +101,7 @@ endif
 ```
 This is the behaviour discovered by Patrik Rak in 2012. It depends on the whether or not the preceding instruction modifies the flags. This is commonly known as the "Q factor".
 
-The fourth processor that was stable was the Zilog NMOS processor with date code 8811. This exhibited a different, much simpler, form of stable behaviour. 
+The fourth processor that was stable was the Zilog NMOS processor with date code 8811. This exhibited a different, much simpler, form of stable behaviour.
 
 We will refer to this behaviour as "pattern B":
 ```
@@ -190,11 +191,12 @@ You can see the effect of the random element in this test result:
 
 It's quite likely that if we tested more processors we would discover further variations.
 
+The NEC CMOS processor is the strangest of all, and I haven't yet sat down and tried to analyse it.
+
 # Further work
 
 I have some more processors that I plan to test:
-- an NEC D70008AC-6 (CMOS)
-- further Zilog (NMOS) with different date codes
+- further Zilog (NMOS and CMOS) with different date codes
 
 # Test Program
 

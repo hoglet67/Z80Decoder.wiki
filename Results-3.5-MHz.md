@@ -179,3 +179,29 @@
 [[/images/st_cmos/3_5MHz/capture13.png]]
 [[/images/st_cmos/3_5MHz/capture14.png]]
 [[/images/st_cmos/3_5MHz/capture15.png]]
+
+# NEC CMOS
+
+[[/images/nec_cmos/cpu.jpg]]
+
+## X Flag
+
+[[/images/nec_cmos/3_5MHz/capture0.png]]
+[[/images/nec_cmos/3_5MHz/capture1.png]]
+[[/images/nec_cmos/3_5MHz/capture2.png]]
+[[/images/nec_cmos/3_5MHz/capture3.png]]
+[[/images/nec_cmos/3_5MHz/capture4.png]]
+[[/images/nec_cmos/3_5MHz/capture5.png]]
+[[/images/nec_cmos/3_5MHz/capture6.png]]
+[[/images/nec_cmos/3_5MHz/capture7.png]]
+
+## Y Flag
+
+[[/images/nec_cmos/3_5MHz/capture8.png]]
+[[/images/nec_cmos/3_5MHz/capture9.png]]
+[[/images/nec_cmos/3_5MHz/capture10.png]]
+[[/images/nec_cmos/3_5MHz/capture11.png]]
+[[/images/nec_cmos/3_5MHz/capture12.png]]
+[[/images/nec_cmos/3_5MHz/capture13.png]]
+[[/images/nec_cmos/3_5MHz/capture14.png]]
+[[/images/nec_cmos/3_5MHz/capture15.png]]
