@@ -48,7 +48,7 @@ PUSH AF
 ```
 Sequences A, B and C cover the case where the preceding instruction doesn't update the flags, and sequence D covers the case where the preceding instruction does update the flags.
 
-Note: Patrik Rak produced similar test in 2022 called [z80ccfscr](https://github.com/raxoft/z80test/blob/master/src/z80ccfscr.asm). That test exlores a smaller state space:
+Note: Patrik Rak produced similar test in 2022 called [z80ccfscr](https://github.com/raxoft/z80test/blob/master/src/z80ccfscr.asm). That test explores a smaller state space:
 * Flags in the range 40-4F
 * CCF only
 * Sequence A only
@@ -81,7 +81,7 @@ You can explore the results on the following pages:
 
 ## Stable Behaviours
 
-Four of the processors exhibited stable behabiour, with no random element, and consistent as the clock speed was varied.
+Four of the processors exhibited stable behaviour, with no random element, and consistent as the clock speed was varied.
 
 Three of these four processors behaved identically:
 * Zilog NMOS with date Code 8039 (the oldest Zilog tested)
@@ -98,9 +98,9 @@ else
    XF = XF | A.3
 endif
 ```
-This is the behaviour discovered by Patrik Rak in 2012. It depends on the whether or not the preceding instruction modifes the flags. This is commonly known as the "Q factor".
+This is the behaviour discovered by Patrik Rak in 2012. It depends on the whether or not the preceding instruction modifies the flags. This is commonly known as the "Q factor".
 
-The fouth processor that was stable was the Zilog NMOS processor with date code 8811. This exhibited a different, much simpler, form of stable behaviour. 
+The fourth processor that was stable was the Zilog NMOS processor with date code 8811. This exhibited a different, much simpler, form of stable behaviour. 
 
 We will refer to this behaviour as "pattern B":
 ```
@@ -109,7 +109,7 @@ XF = A.3
 ```
 This is a degenerate form of pattern "A", which doesn't depend on the "Q factor".
 
-Note: This processor is genuine and was the original processor from a Specttrum +2B. The date code matches a photo on wikikedia [link](https://upload.wikimedia.org/wikipedia/commons/b/bb/Sinclair_ZX_Spectrum_%2B2B_Z70833_Issue_1_Motherboard.jpg)
+Note: This processor is genuine and was the original processor from a Spectrum +2B. The date code matches a photo on wikipedia [link](https://upload.wikimedia.org/wikipedia/commons/b/bb/Sinclair_ZX_Spectrum_%2B2B_Z70833_Issue_1_Motherboard.jpg)
 
 ## Unstable Behaviours
 
@@ -144,7 +144,7 @@ endif
 You can see the effect of the random element in this test result:
 [[/images/nec_nmos/3_5MHz/capture11.png]]
 
-What's interesing is the random factor here is clearly clock speed dependant.
+What's interesting is the random factor here is clearly clock speed dependent.
 
 At 2.0 MHz:
 
