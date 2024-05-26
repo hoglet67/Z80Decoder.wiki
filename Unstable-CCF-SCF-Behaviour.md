@@ -109,7 +109,7 @@ XF = A.3
 ```
 This is a degenerate form of pattern "A", which doesn't depend on the "Q factor".
 
-Note: This processor is genuine and was the original processor from a Spectrum +2B. The date code matches a photo on wikipedia [link](https://upload.wikimedia.org/wikipedia/commons/b/bb/Sinclair_ZX_Spectrum_%2B2B_Z70833_Issue_1_Motherboard.jpg)
+Note: This processor is genuine and was the original processor from a Spectrum +2B. The date code matches a photo on Wikipedia [link](https://upload.wikimedia.org/wikipedia/commons/b/bb/Sinclair_ZX_Spectrum_%2B2B_Z70833_Issue_1_Motherboard.jpg)
 
 ## Unstable Behaviours
 
@@ -188,7 +188,7 @@ endif
 You can see the effect of the random element in this test result:
 [[/images/st_cmos/6_0MHz/capture3.png]]
 
-It's quite likely that if we tested more processors we would discover further varations.
+It's quite likely that if we tested more processors we would discover further variations.
 
 # Further work
 
