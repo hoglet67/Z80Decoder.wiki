@@ -128,6 +128,32 @@
 [[/images/nec_nmos/3_5MHz/capture14.png]]
 [[/images/nec_nmos/3_5MHz/capture15.png]]
 
+# Zilog CMOS Date Code 8817
+
+[[/images/zilog_cmos_8817/cpu.jpg]]
+
+## X Flag
+
+[[/images/zilog_cmos_8817/3_5MHz/capture0.png]]
+[[/images/zilog_cmos_8817/3_5MHz/capture1.png]]
+[[/images/zilog_cmos_8817/3_5MHz/capture2.png]]
+[[/images/zilog_cmos_8817/3_5MHz/capture3.png]]
+[[/images/zilog_cmos_8817/3_5MHz/capture4.png]]
+[[/images/zilog_cmos_8817/3_5MHz/capture5.png]]
+[[/images/zilog_cmos_8817/3_5MHz/capture6.png]]
+[[/images/zilog_cmos_8817/3_5MHz/capture7.png]]
+
+## Y Flag
+
+[[/images/zilog_cmos_8817/3_5MHz/capture8.png]]
+[[/images/zilog_cmos_8817/3_5MHz/capture9.png]]
+[[/images/zilog_cmos_8817/3_5MHz/capture10.png]]
+[[/images/zilog_cmos_8817/3_5MHz/capture11.png]]
+[[/images/zilog_cmos_8817/3_5MHz/capture12.png]]
+[[/images/zilog_cmos_8817/3_5MHz/capture13.png]]
+[[/images/zilog_cmos_8817/3_5MHz/capture14.png]]
+[[/images/zilog_cmos_8817/3_5MHz/capture15.png]]
+
 # Zilog CMOS Date Code 9044
 
 [[/images/zilog_cmos_9044/cpu.jpg]]
@@ -153,6 +179,58 @@
 [[/images/zilog_cmos_9044/3_5MHz/capture13.png]]
 [[/images/zilog_cmos_9044/3_5MHz/capture14.png]]
 [[/images/zilog_cmos_9044/3_5MHz/capture15.png]]
+
+# Zilog CMOS Date Code 0047
+
+[[/images/zilog_cmos_0047/cpu.jpg]]
+
+## X Flag
+
+[[/images/zilog_cmos_0047/3_5MHz/capture0.png]]
+[[/images/zilog_cmos_0047/3_5MHz/capture1.png]]
+[[/images/zilog_cmos_0047/3_5MHz/capture2.png]]
+[[/images/zilog_cmos_0047/3_5MHz/capture3.png]]
+[[/images/zilog_cmos_0047/3_5MHz/capture4.png]]
+[[/images/zilog_cmos_0047/3_5MHz/capture5.png]]
+[[/images/zilog_cmos_0047/3_5MHz/capture6.png]]
+[[/images/zilog_cmos_0047/3_5MHz/capture7.png]]
+
+## Y Flag
+
+[[/images/zilog_cmos_0047/3_5MHz/capture8.png]]
+[[/images/zilog_cmos_0047/3_5MHz/capture9.png]]
+[[/images/zilog_cmos_0047/3_5MHz/capture10.png]]
+[[/images/zilog_cmos_0047/3_5MHz/capture11.png]]
+[[/images/zilog_cmos_0047/3_5MHz/capture12.png]]
+[[/images/zilog_cmos_0047/3_5MHz/capture13.png]]
+[[/images/zilog_cmos_0047/3_5MHz/capture14.png]]
+[[/images/zilog_cmos_0047/3_5MHz/capture15.png]]
+
+# Zilog CMOS Date Code 1930
+
+[[/images/zilog_cmos_1930/cpu.jpg]]
+
+## X Flag
+
+[[/images/zilog_cmos_1930/3_5MHz/capture0.png]]
+[[/images/zilog_cmos_1930/3_5MHz/capture1.png]]
+[[/images/zilog_cmos_1930/3_5MHz/capture2.png]]
+[[/images/zilog_cmos_1930/3_5MHz/capture3.png]]
+[[/images/zilog_cmos_1930/3_5MHz/capture4.png]]
+[[/images/zilog_cmos_1930/3_5MHz/capture5.png]]
+[[/images/zilog_cmos_1930/3_5MHz/capture6.png]]
+[[/images/zilog_cmos_1930/3_5MHz/capture7.png]]
+
+## Y Flag
+
+[[/images/zilog_cmos_1930/3_5MHz/capture8.png]]
+[[/images/zilog_cmos_1930/3_5MHz/capture9.png]]
+[[/images/zilog_cmos_1930/3_5MHz/capture10.png]]
+[[/images/zilog_cmos_1930/3_5MHz/capture11.png]]
+[[/images/zilog_cmos_1930/3_5MHz/capture12.png]]
+[[/images/zilog_cmos_1930/3_5MHz/capture13.png]]
+[[/images/zilog_cmos_1930/3_5MHz/capture14.png]]
+[[/images/zilog_cmos_1930/3_5MHz/capture15.png]]
 
 # ST CMOS
 
