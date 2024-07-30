@@ -76,6 +76,32 @@
 [[/images/zilog_nmos_8811/3_5MHz/capture14.png]]
 [[/images/zilog_nmos_8811/3_5MHz/capture15.png]]
 
+# Zilog NMOS Date Code 8817
+
+[[/images/zilog_nmos_8817/cpu.jpg]]
+
+## X Flag
+
+[[/images/zilog_nmos_8817/3_5MHz/capture0.png]]
+[[/images/zilog_nmos_8817/3_5MHz/capture1.png]]
+[[/images/zilog_nmos_8817/3_5MHz/capture2.png]]
+[[/images/zilog_nmos_8817/3_5MHz/capture3.png]]
+[[/images/zilog_nmos_8817/3_5MHz/capture4.png]]
+[[/images/zilog_nmos_8817/3_5MHz/capture5.png]]
+[[/images/zilog_nmos_8817/3_5MHz/capture6.png]]
+[[/images/zilog_nmos_8817/3_5MHz/capture7.png]]
+
+## Y Flag
+
+[[/images/zilog_nmos_8817/3_5MHz/capture8.png]]
+[[/images/zilog_nmos_8817/3_5MHz/capture9.png]]
+[[/images/zilog_nmos_8817/3_5MHz/capture10.png]]
+[[/images/zilog_nmos_8817/3_5MHz/capture11.png]]
+[[/images/zilog_nmos_8817/3_5MHz/capture12.png]]
+[[/images/zilog_nmos_8817/3_5MHz/capture13.png]]
+[[/images/zilog_nmos_8817/3_5MHz/capture14.png]]
+[[/images/zilog_nmos_8817/3_5MHz/capture15.png]]
+
 # SGS NMOS
 
 [[/images/sgs_nmos/cpu.jpg]]
@@ -127,32 +153,6 @@
 [[/images/nec_nmos/3_5MHz/capture13.png]]
 [[/images/nec_nmos/3_5MHz/capture14.png]]
 [[/images/nec_nmos/3_5MHz/capture15.png]]
-
-# Zilog CMOS Date Code 8817
-
-[[/images/zilog_cmos_8817/cpu.jpg]]
-
-## X Flag
-
-[[/images/zilog_cmos_8817/3_5MHz/capture0.png]]
-[[/images/zilog_cmos_8817/3_5MHz/capture1.png]]
-[[/images/zilog_cmos_8817/3_5MHz/capture2.png]]
-[[/images/zilog_cmos_8817/3_5MHz/capture3.png]]
-[[/images/zilog_cmos_8817/3_5MHz/capture4.png]]
-[[/images/zilog_cmos_8817/3_5MHz/capture5.png]]
-[[/images/zilog_cmos_8817/3_5MHz/capture6.png]]
-[[/images/zilog_cmos_8817/3_5MHz/capture7.png]]
-
-## Y Flag
-
-[[/images/zilog_cmos_8817/3_5MHz/capture8.png]]
-[[/images/zilog_cmos_8817/3_5MHz/capture9.png]]
-[[/images/zilog_cmos_8817/3_5MHz/capture10.png]]
-[[/images/zilog_cmos_8817/3_5MHz/capture11.png]]
-[[/images/zilog_cmos_8817/3_5MHz/capture12.png]]
-[[/images/zilog_cmos_8817/3_5MHz/capture13.png]]
-[[/images/zilog_cmos_8817/3_5MHz/capture14.png]]
-[[/images/zilog_cmos_8817/3_5MHz/capture15.png]]
 
 # Zilog CMOS Date Code 9044
 
