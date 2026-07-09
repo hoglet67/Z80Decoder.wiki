@@ -87,4 +87,5 @@ else
    YF = YF | A.5
 endif
 ```
+
 **Update 9/7/2026:** [TonyB discovered](https://stardot.org.uk/forums/viewtopic.php?p=481595#p481595) if a DD or FD prefix precedes SCF or CCF, then information about whether or not the previous instruction modified the flags is lost. To SCF and CCF, DD or FD is the previous instruction and it did not modify the flags. This is the only case where DD and FD act as instructions, not prefixes.
